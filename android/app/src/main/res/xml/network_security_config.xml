@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+
+    <!--
+        SUPABASE DOMAIN: Explicitly trust system CAs for all *.supabase.co
+        This covers: REST API, Realtime WebSocket, Auth, Storage endpoints
+    -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">supabase.co</domain>
+        <domain includeSubdomains="true">supabase.io</domain>
+        <trust-anchors>
+            <certificates src="system"/>
+            <!-- Trust user-installed CAs too (helps with corporate proxies/debugging) -->
+            <certificates src="user"/>
+        </trust-anchors>
+    </domain-config>
+
+    <!--
+        BASE CONFIG: cleartext allowed for debug/development.
+        For production release builds, change to false.
+        System + user CAs trusted globally.
+    -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+            <certificates src="user"/>
+        </trust-anchors>
+    </base-config>
+
+</network-security-config>
